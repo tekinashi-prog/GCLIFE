@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendlyzer"
+dynamic = ["version"]
+description = "Analyze regularly spaced numeric time series"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.setuptools]
+packages = ["trendlyzer"]
+
+[tool.setuptools.dynamic]
+version = {attr = "trendlyzer.__version__"}
+
+[project.urls]
+Repository = "https://github.com/tekinashi-prog/GCLIFE"
+Source = "https://github.com/tekinashi-prog/GCLIFE/tree/main/trendlyzer"
