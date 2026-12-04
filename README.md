@@ -1,6 +1,6 @@
 # Trendlyzer
 
-Trendlyzer is a lightweight Python toolkit for analyzing observations recorded at regular intervals, such as daily café sales. It summarizes a time series, smooths short-term fluctuations, classifies its trend and flags unusual observations. Version 0.1.0 supports numeric time indexes such as day numbers and requires Python 3.10 or later. All runtime calculations use the standard library.
+Trendlyzer is a lightweight Python toolkit for analyzing observations recorded at regular intervals, such as daily café sales. It summarizes a time series, smooths short-term fluctuations, classifies its trend and flags unusual observations. The version 0.1.0 supports numeric time indexes such as day numbers and requires Python 3.10 or later. All runtime calculations use the standard library.
 
 ## Install and run
 
