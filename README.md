@@ -75,13 +75,18 @@ TimeSeries uses immutable tuples and read-only accessors. It supports length, in
 
 ## Project team
 
-Group 7:
+Contributors:
 
-BAUTISTA
-ADVINCULA
-SUMOROY
-RANARA
-APIDOL
+| Name | Task |
+| --- | --- |
+| Bautista, Michael Jr. Y. | pipeline.py: AnalysisPipeline, AnalysisResult; coordination and
+all submissions |
+| Advincula, Kathleen R. | timeseries.py: TimeSeries and its dunder methods |
+| Ranara, Hermae | Ranara, smoothers.py: BaseSmoother, MovingAverageSmoother,
+ExponentialSmoother; analyzers.py: StatisticsAnalyzer|
+| Apidol, John Timothy | analyzers.py: BaseAnalyzer, TrendAnalyzer, AnomalyAnalyzer |
+| Sumoroy, Harry M. | tests/, demo.ipynb, README.md, LICENSE, setup.py, TestPyPI
+and PyPI release |
 
 ## License
 
