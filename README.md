@@ -82,7 +82,7 @@ Contributors:
 | Bautista, Michael Jr. Y. | pipeline.py: AnalysisPipeline, AnalysisResult; coordination andall submissions |
 | Advincula, Kathleen R. | timeseries.py: TimeSeries and its dunder methods |
 | Ranara, Hermae B. | smoothers.py: BaseSmoother, MovingAverageSmoother, ExponentialSmoother; analyzers.py: StatisticsAnalyzer|
-| Apidol, John Timothy | analyzers.py: BaseAnalyzer, TrendAnalyzer, AnomalyAnalyzer |
+| Apidol, John Timothy A. | analyzers.py: BaseAnalyzer, TrendAnalyzer, AnomalyAnalyzer |
 | Sumoroy, Harry M. | tests/, demo.ipynb, README.md, LICENSE, setup.py, TestPyPI and PyPI release |
 
 ## License
