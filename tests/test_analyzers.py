@@ -1,3 +1,4 @@
+"""Unit tests for TrendAnalyzer's relative stable band and AnomalyAnalyzer's detectable flag."""
 import unittest
 from trendlyzer import TimeSeries, TrendAnalyzer, AnomalyAnalyzer
 
