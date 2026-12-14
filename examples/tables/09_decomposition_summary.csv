@@ -1,0 +1,8 @@
+Measure,Value
+Model,multiplicative (auto-selected)
+Seasonal period,12
+Trend strength (0-1),0.9927293396948856
+Seasonal strength (0-1),0.9336606945816723
+Residual std dev (ratio),0.033388395802509976
+Peak season,Jul (x1.2266)
+Trough season,Nov (x0.8012)

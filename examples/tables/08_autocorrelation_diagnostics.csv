@@ -1,0 +1,7 @@
+Measure,Value
+Ljung-Box Q,1606.0838174049995
+Ljung-Box p (lags 1-24),<0.0001
+Autocorrelated?,yes (H0 of white noise rejected)
+Lag-1 autocorrelation,0.9480473407524916
+Seasonal period (from ACF peak of differences),12
+Significance band (+/-),0.16333333333333333
