@@ -171,17 +171,15 @@ The included flights dataset contains 144 monthly observations from January 1949
 
 ## Contributors
 
-**Group 7** members and their assigned responsibilities are listed below.
-
-| Member | Role | Module and Assigned Classes |
+| Member | Role | Responsibilities |
 | --- | --- | --- |
-| **Bautista, Michael** | Group Leader, Developer | `pipeline.py`, `report.py`, `evaluation.py`, `workflow.py`, `main.py`, and `__init__.py`.  |
-| **Advincula, Kathleen** | Developer | `timeseries.py`: `TimeSeries` and its dunder methods, including CSV loading and period labels. `tests/`: `test_timeseries.py` and `test_trendlyzer.py`. |
-| **Ranara, Hermae** | Developer | `smoothers.py`: Moving average, weighted moving average, exponential, double exponential, Holt-Winters, seasonal naive, chained, blended, deseasonalized, and tuned smoothers. `optimize.py`: Parameter tuning. `tests/`: `test_smoothers_ts.py`. |
-| **Apidol, John** | Developer | `analyzers.py` and `timeseries_analyzers.py`: Statistical, descriptive, trend, anomaly, cyclicity, autocorrelation, decomposition, and stationarity analyzers. `stats.py`, `special.py`, and `decomposition.py`: Statistical calculations. `tests/`: `test_stats.py` and `test_analyzers.py`. |
-| **Sumoroy, Harry** | Testing and Documentation | `tests/`: Edge-case and time-series analyzer tests. Maintains `README.md`, `CHANGES.md`, `LICENSE`, `setup.py`, `pyproject.toml`, `.gitignore`, `demo.py`, sample data, and examples. Handles TestPyPI and PyPI release. |
+| **Bautista, Michael** | Group Leader, Developer | Pipeline, reporting, forecast evaluation, workflow, and CLI |
+| **Advincula, Kathleen** | Developer | TimeSeries implementation, CSV loading, and testing |
+| **Ranara, Hermae** | Developer | Smoothing methods, parameter optimization, and testing |
+| **Apidol, John** | Developer | Statistical analysis, trend, anomaly, and time-series analyzers |
+| **Sumoroy, Harry** | Testing and Documentation | Testing, documentation, sample data, examples, and package release |
 
-See [UPDATED Roles and Responsibilities](https://github.com/tekinashi-prog/GCLIFE) for the project's role assignments and [CONTRIBUTING.md](CONTRIBUTING.md) for the review process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the review process.
 
 ## License
 
