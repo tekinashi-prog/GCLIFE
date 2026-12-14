@@ -2,7 +2,7 @@
 from abc import ABC, abstractmethod
 from .stats import mean, median, stdev
 from .pipeline import AnalysisResult
-from .timeseries import finite_number
+from .utils import finite_number
 
 
 class BaseAnalyzer(ABC):

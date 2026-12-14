@@ -15,7 +15,8 @@ from math import fsum
 from .decomposition import seasonal_indices
 from .optimize import nelder_mead
 from .stats import mean
-from .timeseries import TimeSeries, finite_number
+from .timeseries import TimeSeries
+from .utils import finite_number
 
 
 def _future(series, steps, values):

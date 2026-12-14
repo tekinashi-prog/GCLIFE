@@ -13,7 +13,7 @@ from .timeseries_analyzers import (AutocorrelationAnalyzer, CycleSummaryAnalyzer
                                    DescriptiveAnalyzer, MannKendallAnalyzer, RegressionTrendAnalyzer,
                                    ResidualAnomalyAnalyzer, StationarityAnalyzer)
 
-from .timeseries import MONTHS, month_label
+from .utils import MONTHS, month_label
 
 
 def default_candidates(period, positive=True):

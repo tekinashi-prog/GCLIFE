@@ -3,7 +3,7 @@ from .pipeline import AnalysisResult
 from .report import Table
 from .smoothers import SeasonalNaiveSmoother
 from .stats import diff, mean, stdev
-from .timeseries import finite_number
+from .utils import finite_number
 
 
 def _windows(holdout, folds):
