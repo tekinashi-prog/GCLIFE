@@ -1,0 +1,4 @@
+include demo.py requirements.txt
+recursive-include data *.csv
+recursive-include docs *.md *.png *.dot
+recursive-include tests *.py
