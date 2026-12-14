@@ -92,6 +92,12 @@ class Report:
     meta: list = field(default_factory=list)
     tables: list = field(default_factory=list)
 
+    highlights: list = field(default_factory=list)
+
+    def summary(self):
+        """Return a compact plain-text overview without rendering the tables."""
+        return "\n".join([self.title, *self.meta, "", *self.highlights]).strip()
+
     def add(self, *tables):
         """Append one or more tables."""
         self.tables.extend(tables)

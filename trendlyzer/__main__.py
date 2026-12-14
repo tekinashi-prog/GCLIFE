@@ -20,7 +20,9 @@ def main(argv=None):
     p.add_argument("--reserve", action="store_true", help="exclude the final block from model selection")
     p.add_argument("--future", type=int, default=0, help="additional steps to forecast")
     p.add_argument("--html", help="save a standalone visual report")
-    p.add_argument("--quiet", action="store_true", help="skip terminal tables")
+    display = p.add_mutually_exclusive_group()
+    display.add_argument("--summary", action="store_true", help="print only the main findings")
+    display.add_argument("--quiet", action="store_true", help="skip terminal tables")
     p.add_argument("--style", choices=["grid", "markdown"])
     p.add_argument("--out", help="save the report to this file (.md for Markdown)")
     p.add_argument("--csv-dir", help="also write every table as a CSV file into this folder")
@@ -47,7 +49,7 @@ def main(argv=None):
         print(f"trendlyzer: error: {problem}", file=sys.stderr)
         return 2
     if not a.quiet:
-        print(report.render(a.style or "grid"))
+        print(report.summary() if a.summary else report.render(a.style or "grid"))
     return 0
 
 
