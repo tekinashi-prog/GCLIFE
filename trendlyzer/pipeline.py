@@ -1,71 +1,74 @@
-"""Analysis results and orchestration."""
-from dataclasses import asdict, dataclass, field
-from .report import Report, Table
-
-
-@dataclass
-class AnalysisResult:
-    """Represent one output with a label, main value, details and report tables."""
-    label: str
-    value: object
-    details: dict
-    tables: list = field(default_factory=list)
-
-    def to_dict(self):
-        """Return an independent dictionary for reporting."""
-        return asdict(self)
-
-
-def _fallback_tables(result):
-    """Build simple tables for results that did not supply their own."""
-    scalars = [[k, v] for k, v in result.details.items()
-               if not isinstance(v, (list, tuple, dict))]
-    tables = [Table(result.label, ["Item", "Value"], [["main value", result.value]] + scalars)]
-    for key, v in result.details.items():
-        if isinstance(v, list) and v and isinstance(v[0], dict):
-            tables.append(Table(f"{result.label}: {key}", list(v[0]), [list(r.values()) for r in v]))
-    return tables
-
-
-def smoothed_table(series, smoothed, last=12, title="Smoothed series (latest points)"):
-    """Table comparing observed and smoothed values for the last few points."""
-    obs = dict(zip(series.index, series.values))
-    pos = {t: i for i, t in enumerate(series.index)}
-    keep = list(zip(smoothed.index, smoothed.values))[-last:]
-    rows = [[series.label(pos[t]), obs[t], v, v - obs[t]] for t, v in keep]
-    return Table(title, ["Time", "Observed", "Smoothed", "Smoothed - Observed"], rows)
+"""Compose the analyzers and compare smoothers over identical dates."""
+from .analyzers import (StatisticsAnalyzer, TrendAnalyzer, PatternAnalyzer,
+                        StationarityAnalyzer, AnomalyAnalyzer)
+from .smoothers import (MovingAverageSmoother, WeightedMovingAverageSmoother,
+                        ExponentialSmoother)
+from .utils import check_period
+from . import visualization
 
 
 class AnalysisPipeline:
-    """Hold a series, analyzers and an optional smoother."""
+    """Coordinate analysis and reporting for one series."""
 
-    def __init__(self, series, analyzers, smoother=None):
-        """Store the components for repeated runs."""
-        self._series = series
-        self._analyzers = tuple(analyzers)
-        self._smoother = smoother
+    def __init__(self, series, period=12, smoothers=None):
+        self.series = series
+        self.period = check_period(period)
+        self.analyzers = {
+            "Statistics": StatisticsAnalyzer(), "Trend": TrendAnalyzer(),
+            "Patterns": PatternAnalyzer(period), "Stationarity": StationarityAnalyzer(period),
+            "Anomalies": AnomalyAnalyzer(period)
+        }
+        if smoothers is None:
+            smoothers = {"Moving average (3)": MovingAverageSmoother(),
+                         "Weighted moving average (3)": WeightedMovingAverageSmoother(),
+                         "Exponential (0.5)": ExponentialSmoother()}
+        self.smoothers = dict(smoothers)
+        if not self.smoothers:
+            raise ValueError("Supply at least one named smoother.")
 
     def run(self):
-        """Analyze original readings and optionally append a smoothing result."""
-        results = [analyzer.analyze(self._series) for analyzer in self._analyzers]
-        if self._smoother is not None:
-            smoothed = self._smoother.smooth(self._series)
-            results.append(AnalysisResult(
-                "Smoothed", smoothed.values, {"index": smoothed.index},
-                [smoothed_table(self._series, smoothed,
-                                title=f"Smoothed series: {self._smoother.describe()}")]))
-        return results
+        """Analyze the original data, even if too short for smoothing."""
+        return {name: analyzer.analyze(self.series)
+                for name, analyzer in self.analyzers.items()}
 
     def summary(self):
-        """Run the pipeline and format one line per result."""
-        return "\n".join(f"{r.label}: {r.value} | {r.details}" for r in self.run())
+        """Return a short text summary for the console."""
+        data = self.run()
+        stats = data["Statistics"]
+        flags = data["Anomalies"]["Flags"]
+        return (f"{len(self.series)} observations | Mean {stats['Mean']:.2f} | "
+                f"Trend {data['Trend']['Trend']} | Flags {visualization.cell(flags)}")
 
-    def report(self, title="Time series analysis report", meta=()):
-        """Run the pipeline and return a Report with one or more tables per analysis."""
-        s = self._series
-        info = [f"Observations: {len(s)}  |  Span: {s.label(0)} to {s.label(len(s) - 1)}  |  "
-                f"Step: {s.step:g}"]
-        report = Report(title, info + list(meta))
-        for result in self.run():
-            report.add(*(result.tables or _fallback_tables(result)))
-        return report
+    def _aligned(self):
+        """Keep the overlapping suffix after each smoother's warm-up."""
+        results = {name: method.smooth(self.series) for name, method in self.smoothers.items()}
+        size = min(map(len, results.values()))
+        if size < 2:
+            raise ValueError("At least two shared dates are needed for comparison.")
+        if any(s.index[-size:] != self.series.index[-size:] for s in results.values()):
+            raise ValueError("Smoothers must preserve trailing dates.")
+        return {name: s.slice(-size) for name, s in results.items()}
+
+    def _profiles(self, aligned):
+        rows = []
+        for name, series in aligned.items():
+            stats = self.analyzers["Statistics"].analyze(series)
+            trend = self.analyzers["Trend"].analyze(series)
+            flags = self.analyzers["Anomalies"].analyze(series)
+            row = {key: stats[key] for key in ("Mean", "Median", "Sample SD", "Variance", "Range")}
+            rows.append({"Smoother": name, **row, **trend, "Flags": flags["Flags"]})
+        return rows
+
+    def compare(self):
+        """Return eight measurements per smoother over the same dates."""
+        return self._profiles(self._aligned())
+
+    def plot(self, path="trend.svg"):
+        """Write an SVG line chart and return its path."""
+        return visualization.save_chart(path, self.series, self._aligned())
+
+    def report(self, folder="outputs", title="Time series analysis"):
+        """Write five CSV tables and a standalone HTML report."""
+        aligned = self._aligned()
+        return visualization.export(folder, title, self.series, self.period,
+                                    self.run(), aligned, self._profiles(aligned))

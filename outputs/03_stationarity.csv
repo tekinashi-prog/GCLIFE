@@ -1,0 +1,5 @@
+Series,Count,Lags,ADF statistic,Decision at 5%
+Original,144,13,0.8153688792059891,Fail to reject
+First difference,143,12,-2.8292668241702197,Fail to reject
+Seasonal difference (12),132,1,-3.38302072649248,Reject unit root
+Seasonal then first,131,0,-15.595618083746334,Reject unit root

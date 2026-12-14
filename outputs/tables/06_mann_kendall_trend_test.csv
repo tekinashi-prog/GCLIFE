@@ -1,3 +1,0 @@
-Test,S,Z,p-value,Kendall tau,Sen slope / time unit,Verdict
-Mann-Kendall,8327,14.381610025544802,<0.0001,0.8098232119400294,2.451216287678477,increasing
-Seasonal MK (period 12),784,15.50571052301472,<0.0001,0.9911512345361538,2.519675925925926,increasing

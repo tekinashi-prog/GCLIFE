@@ -19,4 +19,4 @@ jobs:
       - run: python -m pip install dist/*.whl
       - run: python -m unittest discover -s tests -v
       - run: python demo.py
-      - run: cd "$RUNNER_TEMP" && trendlyzer "$GITHUB_WORKSPACE/data/flights.csv" --value passengers --monthly year month --period 12 --reserve --future 12 --html report.html --quiet
+      - run: cd "$RUNNER_TEMP" && python -c "import trendlyzer as t; print(t.__version__)"

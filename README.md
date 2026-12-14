@@ -1,102 +1,71 @@
 # Trendlyzer
 
-**Can we forecast next year’s passenger traffic more accurately than by repeating last year’s numbers?**
+A lightweight Python toolkit for descriptive time-series analysis. Compare three smoothers over the same dates, measure seasonal patterns and inspect unusual observations. Python 3.10 or newer. No third-party runtime dependencies.
 
-Trendlyzer is a Python library that checks time-series data, compares smoothing methods and tests forecasts. The example uses 144 months of airline traffic from 1949 to 1960, measured in thousands of passengers.
+## Run the example
 
-## Run the demo
+Clone this repository or extract its ZIP. Open a terminal in the folder containing demo.py. Run these commands.
 
-Use Python 3.10 or later from the repository root. The demo works offline with no third-party runtime dependencies.
-
-```bash
+```sh
 python demo.py
+python -m unittest discover -s tests -v
 ```
 
-Read the short summary in your terminal. Open [the dashboard](outputs/flights_report.html) locally to explore the charts and tables. On GitHub, open the [full Markdown report](outputs/flights_report.md). To print all 21 tables, run `python demo.py --full`.
+Open **outputs/report.html** directly in a browser. The demo also writes an SVG chart and five CSV files. To install for use outside this folder, run `python -m pip install .`. The wheel installs the library alone. The source folder contains the example data and demo.
 
-## Three questions the demo answers
-
-1. **What changed?** Passenger counts rose over time. Seasonal peaks recur each year. Four unusual readings remain after accounting for trend and seasonality.
-2. **How does smoothing affect the data?** Simple, weighted and exponential smoothing all show growth. The [comparison table](outputs/tables/14_analyzer_results_by_smoother.csv) measures eight properties over the same 142 months.
-3. **Which forecast worked best?** Multiplicative Holt-Winters ranked first among 14 methods over 1957–1959. The program then compared it with the previous year's values on a separate year, 1960.
-
-![Actual monthly traffic and two forecasts for 1960, in thousands of passengers](outputs/reserved-test.svg)
-
-| 1960 forecast | Typical absolute error (MAE) | Root mean squared error (RMSE) |
-| --- | ---: | ---: |
-| Multiplicative Holt-Winters | 11.61 | 16.88 |
-| Repeat the previous year | 47.83 | 50.71 |
-
-Both errors are in thousands of passengers. Lower is better. RMSE gives larger misses more weight. The model overestimated March by about 44 thousand, and the simpler method won in 1958. One reserved year limits what we can conclude. The [1961 estimates](outputs/tables/21_future_forecast.csv) are projections because the sample ends in 1960.
-
-## Use the library
-
-Install the local checkout with `python -m pip install .`. Run this example from the repository root.
+## Analyze monthly data
 
 ```python
-from trendlyzer import TimeSeries, full_report
+from trendlyzer import TimeSeries, AnalysisPipeline
 
-data = TimeSeries.from_monthly_csv("data/flights.csv", "passengers")
-report = full_report(data, period=12, reserve=True, future=12)
-print(report.summary())
-report.save_html("report.html", data)
+series = TimeSeries.from_monthly_csv("data/flights.csv", "passengers")
+pipeline = AnalysisPipeline(series, period=12)
+results = pipeline.run()
+print(pipeline.summary())
+print(pipeline.compare())
+pipeline.plot("outputs/trend.svg")
+pipeline.report("outputs", "Monthly airline passengers (thousands)")
 ```
 
-For your own [CSV](data/flights.csv), use one row per month with columns such as `year,month,sales` and replace `passengers` with `sales`. The monthly loader checks for gaps and duplicates. This example requires at least 60 months for the three selection windows and final test. For shorter data, try the [basic pipeline](docs/use_cases.md#1-summarize-a-short-series).
+The sample is the seaborn flights dataset supplied with this project. Each row contains year, month and passengers in thousands. The monthly loader rejects missing, repeated or reversed months. Use an English abbreviation such as Jan or a number from 1 to 12. For other regular series, use `TimeSeries.from_csv("sales.csv", "sales", index_column="week")`. Without an index column the generic reader uses row order and cannot detect calendar gaps.
 
-## How the objects work together
+Choose the number of readings in one season, such as 4 for quarterly data with a yearly pattern. The default comparison needs four readings. Seasonal decomposition needs two complete periods after any smoothing warm-up. A missing result appears as N/A or an empty CSV cell. For very short series use run() directly.
 
-| Object | Responsibility | OOP concept |
-| --- | --- | --- |
-| TimeSeries | Protects observations and supports length, indexing and iteration | Encapsulation and dunder methods |
-| AnalysisPipeline | Holds a series and calls each analyzer’s analyze method | Composition and polymorphism |
-| DescriptiveAnalyzer and CyclicityAnalyzer | Implement different calculations through BaseAnalyzer | Inheritance and overriding |
-| ForecastStudy | Evaluates interchangeable forecasting methods on the same dates | Polymorphism |
-| Report | Collects tables and exports summaries, charts and reports | Composition |
+## What the flights example shows
 
-[Class diagram](docs/classes.png) · [Sequence diagram](docs/sequence_diagram.md) · [Six use cases](docs/use_cases.md) · [Advanced examples](docs/advanced.md) · [Methods and limitations](docs/analysis-guide.md)
+Across 144 months, the fitted slope is about 2.66 thousand additional passengers per month. All three smoothers retain an upward trend on the 142 shared dates. The original series has four unusual residuals. Smoothing changes which observations stand out, so a smaller flag count alone cannot determine which method to choose.
 
-Run the tests with `python -m unittest discover -s tests -v`.
+![Three smoothing methods compared with observed passenger counts](outputs/trend.svg)
 
-## Project structure
+## Project map
 
-The repository contains the installable `trendlyzer/` package and the files used to run, test and document it.
+| Module | Responsibility |
+| --- | --- |
+| `__init__.py` | Public imports and version |
+| cleaning.py | Immutable TimeSeries, CSV loading and checks |
+| stats.py | Statistical formulas, decomposition and ADF calculations |
+| smoothers.py | Base class and three smoothing algorithms |
+| analyzers.py | Base class and five analyses |
+| pipeline.py | Run analyses and align dates for comparison |
+| visualization.py | HTML, CSV and SVG output |
+| utils.py | Shared validation |
 
-```text
-GCLIFE/
-├── trendlyzer/
-│   ├── __init__.py        # Public classes and version
-│   ├── cleaning.py        # CSV validation and monthly labels
-│   ├── stats.py           # Statistical calculations
-│   ├── visualization.py   # HTML dashboard and SVG charts
-│   ├── utils.py           # Numeric and calendar helpers
-│   └── ...                # Time series, analyzers, forecasting and reports
-├── demo.py
-├── README.md
-├── setup.py
-├── LICENSE
-├── requirements.txt
-├── pyproject.toml         # Build settings and command-line entry point
-├── data/                  # Sample flights CSV
-├── tests/                 # Automated checks
-├── docs/                  # Guides and diagrams
-└── outputs/               # Reports and charts generated by demo.py
+See [the methods and OOP guide](docs/guide.md), [class diagram](docs/classes.png) and [sequence diagram](docs/sequence.md).
+
+## Moving from 0.5.1
+
+This is a smaller, API-breaking release. Start in a fresh folder to avoid mixing old modules. Replace full_report() with AnalysisPipeline(series, period=12).report(). Individual analyzers now return dictionaries. The earlier forecasting study, combined smoothers, forecasting CLI, extra tests of statistical significance and automated tuning remain in the previous release. The new release focuses on descriptive analysis and makes no forecasts.
+
+## Build
+
+Use a virtual environment with setuptools 77 or newer. The optional development tools are used only to package and validate releases.
+
+```sh
+python -m pip install build twine
+python -m build
+python -m twine check dist/*
 ```
 
-See the [module guide](docs/analysis-guide.md#modules-and-class-design) for the full package design.
+Build artifacts in dist/ are ignored by Git. The build commands do not publish to PyPI.
 
-## Contributors
-
-| Member | Role | Responsibilities |
-| --- | --- | --- |
-| **Bautista, Michael** | Group Leader, Developer | Pipeline, reporting, forecast evaluation, workflow, and CLI |
-| **Advincula, Kathleen** | Developer | TimeSeries implementation, CSV loading, and testing |
-| **Ranara, Hermae** | Developer | Smoothing methods, parameter optimization, and testing |
-| **Apidol, John** | Developer | Statistical analysis, trend, anomaly, and time-series analyzers |
-| **Sumoroy, Harry** | Testing and Documentation | Testing, documentation, sample data, examples, and package release |
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the review process.
-
-## License
-
-[MIT License](LICENSE)
+MIT license. See LICENSE.

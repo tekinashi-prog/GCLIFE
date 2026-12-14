@@ -9,7 +9,7 @@ Use the public repository listed in pyproject.toml after confirming ownership an
 | Coordination | Confirm public links, review changes and rehearse the six-minute demonstration. | Review links and release record |
 | Data | Try a second, genuinely monthly dataset and document missing months. | Small reproducible test and expected output |
 | Analytics | Check a three-month average and one residual flag by hand. | Calculation and focused test |
-| Forecasts | Recompute one annual RMSE and change the reserved readings. | Test results and review |
+| Smoothing | Verify the three methods use the same dates and check the weighted average. | Test results and review |
 | Documentation | Run the demo on a fresh machine and clarify confusing steps. | Installation log and README edit |
 
 These are proposed tasks. Assign them at a meeting and record what each person actually completed.
