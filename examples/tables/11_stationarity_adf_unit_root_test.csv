@@ -1,5 +1,0 @@
-Series,n,Lags,ADF stat,1% crit,5% crit,10% crit,Result @5%
-Level,144,13,0.8153688792059891,-3.43,-2.86,-2.57,fail to reject
-1st difference,143,12,-2.8292668241702197,-3.43,-2.86,-2.57,fail to reject
-Seasonal difference (lag 12),132,1,-3.38302072649248,-3.43,-2.86,-2.57,reject unit root
-Seasonal + 1st difference,131,0,-15.595618083746334,-3.43,-2.86,-2.57,reject unit root
