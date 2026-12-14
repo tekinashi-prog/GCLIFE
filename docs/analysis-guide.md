@@ -203,6 +203,10 @@ These cases are covered by `tests/test_edge_cases.py`, including a sweep over 7 
 
 | Module | Contents |
 | --- | --- |
+| cleaning.py | Read CSV rows, validate numeric fields and normalize consecutive months. |
+| visualization.py | Render the HTML dashboard and standalone SVG charts. |
+| dashboard.py | Preserve the previous chart and dashboard imports. |
+| utils.py | Check finite numbers and convert month labels. |
 | timeseries.py | `TimeSeries`: validated immutable readings, regular index, optional labels, `from_csv`, `slice`. |
 | stats.py | Descriptive statistics, ACF/PACF, Ljung-Box, OLS, Mann-Kendall, ADF, period detection. |
 | special.py | Normal, t, beta and chi-square distribution functions for p-values. |

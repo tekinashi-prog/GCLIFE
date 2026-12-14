@@ -1,31 +1,9 @@
 """Regularly spaced numeric observations."""
-import csv
 from dataclasses import dataclass
-from math import isfinite, isclose
-from numbers import Real
+from math import isclose
 
-
-MONTHS = tuple("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())
-
-
-def _month_number(year, month):
-    """Translate an English month abbreviation or 1-based month to an ordinal."""
-    y = int(year)
-    m = int(month) if month.isdigit() else MONTHS.index(month.title()) + 1
-    if not 1 <= m <= 12 or not 1 <= y <= 9999:
-        raise ValueError("Invalid calendar month.")
-    return y * 12 + m - 1
-
-
-def month_label(ordinal):
-    """Format a zero-based month ordinal as YYYY-Mon."""
-    year, month = divmod(ordinal, 12)
-    return f"{year:04d}-{MONTHS[month]}"
-
-
-def finite_number(value):
-    """Check whether a value is a finite real number (booleans are rejected)."""
-    return isinstance(value, Real) and not isinstance(value, bool) and isfinite(value)
+from .cleaning import normalize_months, read_csv
+from .utils import MONTHS, finite_number, month_label, month_number as _month_number
 
 
 @dataclass(frozen=True, init=False)
@@ -77,49 +55,13 @@ class TimeSeries:
                 ("year", "month") giving "1949-Jan".
             delimiter: field separator.
         """
-        if isinstance(label_columns, str):
-            label_columns = (label_columns,)
-        values, index, labels = [], [], []
-        with open(path, newline="", encoding="utf-8-sig") as handle:
-            reader = csv.DictReader(handle, delimiter=delimiter)
-            if len(set(reader.fieldnames or [])) != len(reader.fieldnames or []):
-                raise ValueError("Duplicate CSV headers. Give each column a unique name.")
-            for column in (value_column, index_column, *label_columns):
-                if column is not None and column not in (reader.fieldnames or []):
-                    raise ValueError(f"Column {column!r} not found in {path}.")
-            for number, row in enumerate(reader, 1):
-                if None in row or None in row.values():
-                    raise ValueError(f"CSV line {reader.line_num} has the wrong number of fields.")
-                for column, target in ((value_column, values), (index_column, index)):
-                    if column is None:
-                        target.append(number)
-                        continue
-                    try:
-                        value = float(row[column])
-                        if not isfinite(value):
-                            raise ValueError
-                    except ValueError:
-                        raise ValueError(f"CSV line {reader.line_num}, column {column!r}: "
-                                         "expected a finite number.") from None
-                    target.append(value)
-                labels.append("-".join(row[c].strip() for c in label_columns))
-        return cls(values, index, labels if label_columns else None)
+        return cls(*read_csv(path, value_column, index_column, label_columns, delimiter))
 
     @classmethod
     def from_monthly_csv(cls, path, value_column, year="year", month="month"):
         """Load consecutive calendar months, rejecting gaps, duplicates and reversals."""
-        raw = cls.from_csv(path, value_column, label_columns=(year, month))
-        labels = []
-        for i, label in enumerate(raw.labels):
-            try:
-                current = _month_number(*label.split("-", 1))
-            except ValueError:
-                raise ValueError(f"Invalid month on data row {i + 1}: {label!r}.") from None
-            if i and current != previous + 1:
-                raise ValueError(f"Expected {month_label(previous + 1)} after {labels[-1]}, got {label}.")
-            labels.append(month_label(current))
-            previous = current
-        return cls(raw.values, raw.index, labels)
+        values, index, labels = read_csv(path, value_column, label_columns=(year, month))
+        return cls(values, index, normalize_months(labels))
 
     def first_month(self):
         """Return the first ordinal for consecutive YYYY-Mon labels, otherwise None."""

@@ -141,13 +141,13 @@ class Report:
 
     def save_html(self, path, series):
         """Save an offline chart and expandable tables for the analyzed series."""
-        from .dashboard import render_html
+        from .visualization import render_html
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(render_html(self, series))
 
     def save_charts(self, directory, series):
         """Export scalable history and optional reserved-test charts and return paths."""
-        from .dashboard import chart_files
+        from .visualization import chart_files
         os.makedirs(directory, exist_ok=True)
         paths = []
         for name, svg in chart_files(self, series):
