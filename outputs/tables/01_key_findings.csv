@@ -1,0 +1,12 @@
+Aspect,Finding
+Level,"mean 280.3, median 265.5, SD 120.0 (CV 42.8%), skewness +0.58"
+Trend (regression),"upward; linear slope +2.657 per time unit (R2 0.854, p <0.0001); growth +1.01% per time unit"
+Cycle growth,12.79% compound growth per cycle
+Trend (Mann-Kendall),increasing; Sen slope +2.520 per time unit
+Seasonality,"period 12, multiplicative model, seasonal strength 0.93, trend strength 0.99"
+Longer cycles,No clear longer cycle
+Memory,lag-1 autocorrelation 0.948; Ljung-Box p <0.0001
+Stationarity,Level ADF fails to reject a unit root at 5%
+Unusual points,4 flagged after removing trend and seasonality
+Best smoother/forecaster,"Holt-Winters multiplicative: mean fold RMSE 21.63, MAPE 4.99%, 40% lower RMSE than seasonal naive"
+Reserved test,RMSE 16.88 vs 50.71 for seasonal naive
