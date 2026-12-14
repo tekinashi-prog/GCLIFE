@@ -1,5 +1,0 @@
-include demo.py CHANGES.md requirements.txt
-recursive-include data *.csv
-recursive-include tests *.py
-include CONTRIBUTING.md
-recursive-include docs *.md *.txt *.dot *.png
