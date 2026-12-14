@@ -171,7 +171,17 @@ The included flights dataset contains 144 monthly observations from January 1949
 
 ## Contributors
 
-Group 7 members listed in the project are **Bautista, Advincula, Sumoroy, Ranara and Apidol**. See the [contributor guide](CONTRIBUTING.md) for the review process.
+**Group 7** members and their assigned responsibilities are listed below.
+
+| Member | Role | Module and Assigned Classes |
+| --- | --- | --- |
+| **Bautista, Michael** | Group Leader, Developer | `pipeline.py`, `report.py`, `evaluation.py`, `workflow.py`, `main.py`, and `__init__.py`.  |
+| **Advincula, Kathleen** | Developer | `timeseries.py`: `TimeSeries` and its dunder methods, including CSV loading and period labels. `tests/`: `test_timeseries.py` and `test_trendlyzer.py`. |
+| **Ranara, Hermae** | Developer | `smoothers.py`: Moving average, weighted moving average, exponential, double exponential, Holt-Winters, seasonal naive, chained, blended, deseasonalized, and tuned smoothers. `optimize.py`: Parameter tuning. `tests/`: `test_smoothers_ts.py`. |
+| **Apidol, John** | Developer | `analyzers.py` and `timeseries_analyzers.py`: Statistical, descriptive, trend, anomaly, cyclicity, autocorrelation, decomposition, and stationarity analyzers. `stats.py`, `special.py`, and `decomposition.py`: Statistical calculations. `tests/`: `test_stats.py` and `test_analyzers.py`. |
+| **Sumoroy, Harry** | Testing and Documentation | `tests/`: Edge-case and time-series analyzer tests. Maintains `README.md`, `CHANGES.md`, `LICENSE`, `setup.py`, `pyproject.toml`, `.gitignore`, `demo.py`, sample data, and examples. Handles TestPyPI and PyPI release. |
+
+See [UPDATED Roles and Responsibilities](https://github.com/tekinashi-prog/GCLIFE) for the project's role assignments and [CONTRIBUTING.md](CONTRIBUTING.md) for the review process.
 
 ## License
 
