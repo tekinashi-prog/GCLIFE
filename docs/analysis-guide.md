@@ -43,7 +43,7 @@ The cycle screen averages over one season and removes a straight-line trend. It 
 
 ## Installation
 
-Install this checkout with `python -m pip install .`. After the team publishes this version, the corresponding registry command is `python -m pip install trendlyzer==0.5.1`. The sample data and demo are included in the repository and source distribution. Installed users can supply their own CSV.
+Install this checkout with `python -m pip install .`. After the team publishes this version, the corresponding registry command is `python -m pip install trendlyzer==0.5.1`. Use the repository checkout for the sample data and demo. Installed users can supply their own CSV.
 
 ```sh
 python -m trendlyzer data/flights.csv --value passengers --monthly year month --period 12 --reserve --future 12 --html report.html --out report.md --quiet
@@ -257,7 +257,7 @@ classDiagram
 
 ## Testing and validation
 
-`python -m unittest discover -s tests -v` runs 110 tests. The statistics were cross-checked against NumPy and SciPy (mean, quantiles, trimmed/geometric/harmonic means, skewness, kurtosis, ACF, PACF, regression with SE and CI, t and chi-square p-values, Kendall tau-b, Theil-Sen slope) and against published results for this dataset: R's `decompose()` seasonal indices (multiplicative January 0.9102, February 0.8836) and the statsmodels ADF result (statistic 0.8154, 13 lags, 130 observations). Holt, Holt-Winters, chains, blends and deseasonalizing are tested against series whose exact forecast is known.
+`python -m unittest discover -s tests -v` runs the full suite. The statistics were cross-checked against NumPy and SciPy (mean, quantiles, trimmed/geometric/harmonic means, skewness, kurtosis, ACF, PACF, regression with SE and CI, t and chi-square p-values, Kendall tau-b, Theil-Sen slope) and against published results for this dataset: R's `decompose()` seasonal indices (multiplicative January 0.9102, February 0.8836) and the statsmodels ADF result (statistic 0.8154, 13 lags, 130 observations). Holt, Holt-Winters, chains, blends and deseasonalizing are tested against series whose exact forecast is known.
 
 ## Interpretation notes and limits
 

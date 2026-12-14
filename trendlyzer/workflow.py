@@ -88,6 +88,38 @@ def _findings(results, experiment):
     return Table("Key findings", ["Aspect", "Finding"], rows)
 
 
+def _highlights(series, results, experiment, holdout):
+    """Explain the fitted results without parsing formatted tables."""
+    findings = {result.label: result for result in results}
+    profile = findings["Descriptive profile"].details
+    season = findings["Decomposition"].details["seasonal_strength"]
+    lines = [
+        f"Trend: {findings['Regression trend'].value}. Mean {profile['mean']:.2f}, "
+        f"median {profile['median']:.2f}.",
+        f"Seasonal strength: {season:.2f} on a scale from 0 to 1. "
+        f"{findings['Cyclicity'].details['status']}.",
+    ]
+    anomalies = findings["Residual anomalies"]
+    if anomalies.details["residual_mad"]:
+        lines.append(f"Unusual readings after removing trend and seasonality: {anomalies.value}.")
+    else:
+        lines.append("Residual spread is zero by MAD, so unusual readings cannot be scored.")
+    if experiment.value:
+        lines.append(f"Selected {experiment.value} from {len(experiment.details['ranking'])} "
+                                 "ranked methods by lowest average forecast RMSE.")
+        if "test" in experiment.details:
+            scores = experiment.details
+            lines.append(
+                f"Reserved test ({series.label(len(series)-holdout)} to {series.label(-1)}): "
+                f"RMSE {scores['test']['rmse']:.2f} vs {scores['baseline']['rmse']:.2f} "
+                "for repeating last season. Lower is better.")
+        else:
+            lines.append("All test windows contributed to selection. No separate final test.")
+    else:
+        lines.append("No method completed all available forecast windows.")
+    return lines
+
+
 def full_report(series, period=None, holdout=12, folds=3, season_names=None, title=None, future=0, reserve=False):
     """Build the complete tabular report for a series.
 
@@ -139,6 +171,7 @@ def full_report(series, period=None, holdout=12, folds=3, season_names=None, tit
         f"Observations: {len(series)}  |  Span: {series.label(0)} to {series.label(len(series) - 1)}  |  "
         f"Step: {series.step:g}",
         f"Seasonal period: {period}" + (" (detected from the ACF)" if detected else "")])
+    report.highlights = _highlights(series, results, experiment, holdout)
     report.add(_findings(results, experiment))
     for result in results:
         report.add(*result.tables)
@@ -162,6 +195,9 @@ def full_report(series, period=None, holdout=12, folds=3, season_names=None, tit
                                   f"Smoothed series of the best method: {experiment.value}"))
         if future:
             prediction = best.forecast(series, future)
+            first = month_label(calendar + len(series)) if calendar is not None else str(prediction.index[0])
+            report.highlights.append(f"Next estimate ({first}): {prediction[0]:.2f}. "
+                                     f"Projected steps: {future}.")
             headers = ["Steps ahead", "Time index", "Forecast"]
             rows = [[i, t, v] for i, (t, v) in enumerate(zip(prediction.index, prediction), 1)]
             if calendar is not None:

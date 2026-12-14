@@ -18,6 +18,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 td,th{padding:9px;text-align:right;white-space:nowrap;border-bottom:1px solid #dae5e8}
 td:first-child,th:first-child,td:nth-child(2){text-align:left}th{background:#e8f3f1}
 td:last-child{white-space:normal}p{font-size:14px;color:#425f70;margin-bottom:0}
+li{margin:7px 0}ul{padding-left:22px}h3{font-size:19px;margin:24px 0 12px}section h3{font-size:24px}
 @media(max-width:720px){main{grid-template-columns:1fr 1fr}article,details,section{padding:12px}b{font-size:21px}}
 """
 
@@ -100,7 +101,13 @@ def render_html(report, series):
     for name, value in [('Readings', len(series)), ('Mean', round(fmean(series), 2)),
                         ('Peak', max(series)), ('Last observed', series[-1])]:
         parts.append(f'<article>{name}<b>{value:,}</b></article>')
-    parts.append('</main><section><h2>Observed values' + (' and forecast' if future else '') + '</h2>')
+    parts.append('</main>')
+    if report.highlights:
+        parts.append('<section><h2>What the data shows</h2><ul>')
+        parts.extend(f'<li>{escape(line)}</li>' for line in report.highlights)
+        parts.append('</ul><p>RMSE measures forecast error in the same units as the data. '
+                     'Large misses count more heavily.</p></section>')
+    parts.append('<section><h2>Observed values' + (' and forecast' if future else '') + '</h2>')
     parts.append('<div>' + _chart(series, future) + '</div>')
     if future:
         parts.append(f'<p>Solid teal shows observations. Dashed orange shows the next {len(future)} '
@@ -109,9 +116,18 @@ def render_html(report, series):
     tables = {t.title: t for t in report.tables}
     if "Reserved test results" in tables and "Forecasts on reserved dates" in tables:
         parts.append(_test_chart(tables["Reserved test results"], tables["Forecasts on reserved dates"]))
-    parts.append('<h2>Analysis tables</h2><p>Open any heading to see the full results.</p>')
+    groups = {
+        "Key findings": "Understand the data",
+        "Trend regression": "Check trends and seasonal patterns",
+        "Analyzer results by smoother": "Compare smoothing methods",
+        "Model selection on earlier windows": "Select and test forecasts",
+        "Future forecast": "Explore future estimates",
+    }
+    parts.append('<h2>Supporting tables</h2><p>Select a heading to see the calculations.</p>')
     for i, table in enumerate(report.tables, 1):
-        opened = ' open' if i == 1 or table.title in ('Longer cycles beyond seasonality', 'Analyzer results by smoother') else ''
+        if table.title in groups:
+            parts.append(f'<h3>{groups[table.title]}</h3>')
+        opened = ' open' if table.title == "Analyzer results by smoother" else ''
         parts.append(f'<details{opened}><summary>{i}. {escape(table.title)}</summary><div><table><tr>')
         parts.extend(f'<th>{escape(str(h))}</th>' for h in table.headers)
         parts.append('</tr>')
