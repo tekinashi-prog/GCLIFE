@@ -98,17 +98,17 @@ The original series has an upward fitted trend of about **2.66 thousand passenge
 
 **Comparison of the original series and the three smoothing methods**
 
-![Trendlyzer smoothing comparison](outputs/trend.svg)
+![Trendlyzer smoothing comparison](https://raw.githubusercontent.com/tekinashi-prog/GCLIFE/main/outputs/trend.svg)
 
 **Report files**
 
-- [report.html](outputs/report.html) — standalone report with the chart and all five analysis tables.
-- [01_statistics.csv](outputs/01_statistics.csv) — descriptive statistics for the original series.
-- [02_patterns.csv](outputs/02_patterns.csv) — trend slope, trend direction, seasonal strength, decomposition model, and longer-cycle screening.
-- [03_stationarity.csv](outputs/03_stationarity.csv) — ADF results for the original, differenced, and seasonally differenced series.
-- [04_anomalies.csv](outputs/04_anomalies.csv) — observations flagged by their seasonal residual scores.
-- [05_comparison.csv](outputs/05_comparison.csv) — statistics, trend, and flag counts for each smoother over shared dates.
-- [trend.svg](outputs/trend.svg) — chart comparing the original readings with the smoothed series.
+- [report.html](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/report.html) — standalone report with the chart and all five analysis tables.
+- [01_statistics.csv](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/01_statistics.csv) — descriptive statistics for the original series.
+- [02_patterns.csv](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/02_patterns.csv) — trend slope, trend direction, seasonal strength, decomposition model, and longer-cycle screening.
+- [03_stationarity.csv](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/03_stationarity.csv) — ADF results for the original, differenced, and seasonally differenced series.
+- [04_anomalies.csv](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/04_anomalies.csv) — observations flagged by their seasonal residual scores.
+- [05_comparison.csv](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/05_comparison.csv) — statistics, trend, and flag counts for each smoother over shared dates.
+- [trend.svg](https://github.com/tekinashi-prog/GCLIFE/blob/main/outputs/trend.svg) — chart comparing the original readings with the smoothed series.
 
 ## Use cases
 
@@ -119,21 +119,21 @@ The original series has an upward fitted trend of about **2.66 thousand passenge
 5. **Reviewing unusual observations:** flag possible anomalies after accounting for trend and seasonality.
 6. **Comparing smoothing methods:** inspect how moving average, weighted moving average, and exponential smoothing affect the same series.
 
-See [docs/guide.md](docs/guide.md) for explanations of the methods and examples.
+See [docs/guide.md](https://github.com/tekinashi-prog/GCLIFE/blob/main/docs/guide.md) for explanations of the methods and examples.
 
 ## Class diagram
 
 The class diagram shows how `AnalysisPipeline`, `TimeSeries`, the analyzer classes, and the smoother classes relate to one another.
 
-![Trendlyzer class diagram](docs/classes.png)
+![Trendlyzer class diagram](https://raw.githubusercontent.com/tekinashi-prog/GCLIFE/main/docs/classes.png)
 
-The editable Graphviz source is available in [docs/classes.dot](docs/classes.dot).
+The editable Graphviz source is available in [docs/classes.dot](https://github.com/tekinashi-prog/GCLIFE/blob/main/docs/classes.dot).
 
 ## Sequence diagram
 
 The sequence diagram shows the workflow from loading the monthly CSV to smoothing the data, running the analyses, aligning dates, and exporting the report.
 
-See [docs/sequence.md](docs/sequence.md).
+See [docs/sequence.md](https://github.com/tekinashi-prog/GCLIFE/blob/main/docs/sequence.md).
 
 ## OOP concepts used
 
@@ -213,4 +213,4 @@ GCLIFE/
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](https://github.com/tekinashi-prog/GCLIFE/blob/main/LICENSE).
