@@ -6,4 +6,4 @@ from .smoothers import (BaseSmoother, MovingAverageSmoother,
                         WeightedMovingAverageSmoother, ExponentialSmoother)
 from .pipeline import AnalysisPipeline
 
-__version__ = "0.6.0"
+__version__ = "0.6.1"
