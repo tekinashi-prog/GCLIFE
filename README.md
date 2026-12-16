@@ -1,6 +1,6 @@
 # Trendlyzer
 
-**GitHub:** https://github.com/tekinashi-prog/GCLIFE
+[GitHub Repository](https://github.com/tekinashi-prog/GCLIFE) · [PyPI Package](https://pypi.org/project/trendlyzer/) · [Sample Report](outputs/report.html) · [Analysis Guide](docs/guide.md)
 
 A lightweight Python library for **descriptive time-series analysis**. Trendlyzer reads regularly spaced data, calculates descriptive statistics, identifies trends and seasonal patterns, checks stationarity, flags unusual observations, and compares three smoothing methods over the same dates. It also generates report-ready CSV tables, an HTML report, and an SVG chart.
 
@@ -8,17 +8,10 @@ Requires **Python 3.10 or newer**. The library has no third-party runtime depend
 
 ## Installation
 
-Clone or download this repository, then open a terminal in the project folder and run:
+You can install Trendlyzer directly from PyPI:
 
 ```bash
-python -m pip install .
-```
-
-To install the optional development tools for building and checking a package:
-
-```bash
-python -m pip install build twine
-```
+python -m pip install trendlyzer
 
 ## What it does
 
