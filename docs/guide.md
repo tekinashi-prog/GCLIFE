@@ -1,4 +1,4 @@
-# How to explain Trendlyzer
+# Trendlyzer in a Nutshell
 
 ## Walk through one example
 
